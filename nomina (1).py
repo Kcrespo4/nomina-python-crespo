@@ -72,18 +72,25 @@ def main():
     sueldo_base = leer_decimal("Sueldo base mensual (USD): ", 0.01)
     horas_extra = leer_entero("Horas extra trabajadas (0 a 60): ", 0, 60)
     bono = leer_decimal("Bono adicional (USD): ", 0)
-    anticipos = leer_decimal("Anticipos o préstamos a descontar (USD): ", 0)
+    #anticipos = leer_decimal("Anticipos o préstamos a descontar (USD): ", 0)
 
     # Cálculo de ingresos y descuentos según la guía de la actividad.
     valor_hora = sueldo_base / 240
     pago_horas_extra = horas_extra * valor_hora * 1.5
     total_ingresos = sueldo_base + pago_horas_extra + bono
+    while True:
+        anticipos = leer_decimal("Anticipos o préstamos a descontar (USD): ", 0)       
+        if anticipos <= total_ingresos:
+            break
+        else:
+            print("Error: los anticipos no pueden superar el total de ingresos.")
+
     aporte_iess = total_ingresos * 0.0945
     total_descuentos = aporte_iess + anticipos
 
-    if anticipos > total_ingresos:
-        print("Error: los anticipos no pueden superar el total de ingresos.")
-        return
+    #if anticipos > total_ingresos:
+     #   print("Error: los anticipos no pueden superar el total de ingresos.")
+      #  return
 
     sueldo_neto = total_ingresos - total_descuentos
 
