@@ -59,8 +59,15 @@ def main():
     print("=" * 52)
 
     nombre = input("Nombre del empleado: ").strip()
+
+    #VALIDA QUE ELCAMPO NOMBRE NO QUEDE VACIO 
     while not nombre:
         print("El nombre no puede estar vacío.")
+        nombre = input("Nombre del empleado: ").strip()
+
+    #VALIDA QUE QUE ELCAMPO NOMBRE SOLO SEA TEXTO
+    while not nombre.replace(" ", "").isalpha():
+        print("El nombre solo debe contener letras. Intente nuevamente.")
         nombre = input("Nombre del empleado: ").strip()
 
     cedula = input("Número de cédula: ").strip()
